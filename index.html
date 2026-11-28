@@ -226,9 +226,35 @@
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
           <input type="text" id="client-search-input" oninput="renderSavedClientsList()" placeholder="Buscar aluno por nome, objetivo ou protocolo..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 text-xs outline-none focus:border-zinc-500" />
         </div>
+        <button type="button" onclick="toggleCloudConfigBox()" class="px-3.5 py-2 rounded-xl bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
+          <i class="fa-solid fa-cloud-bolt text-sky-400"></i> Config. Nuvem
+        </button>
         <button type="button" onclick="createNewAssessment()" class="px-4 py-2 rounded-xl brushed-metal-btn text-xs font-extrabold flex items-center justify-center gap-2 shrink-0 transition">
           <i class="fa-solid fa-plus"></i> Nova Avaliação
         </button>
+      </div>
+
+      <!-- Painel de Configuração da Nuvem para GitHub Pages / Domínio Próprio -->
+      <div id="cloud-config-box" class="hidden p-4 bg-zinc-50 dark:bg-slateDark-950 border-b border-zinc-200 dark:border-zinc-800 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h4 class="font-display font-bold text-xs text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-server text-sky-500"></i> Conectar Banco na Nuvem no GitHub Pages (Firebase)
+            </h4>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-relaxed">
+              No GitHub Pages, as variáveis internas do chat não existem. Para receber avaliações de qualquer celular (Android/iOS) e PC, crie um projeto gratuito no <strong>console.firebase.google.com</strong> (ative <em>Firestore Database</em> e <em>Authentication &gt; Anônimo</em>), copie o objeto <code>firebaseConfig</code> e cole abaixo (ou direto na constante <code>GITHUB_FIREBASE_CONFIG</code> no código):
+            </p>
+          </div>
+          <button type="button" onclick="toggleCloudConfigBox(false)" class="text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <textarea id="custom-firebase-json-input" rows="4" placeholder='{"apiKey": "AIza...", "authDomain": "seu-app.firebaseapp.com", "projectId": "seu-app", "storageBucket": "seu-app.appspot.com", "messagingSenderId": "123456", "appId": "1:123456:web:abcdef"}' class="w-full p-2.5 rounded-xl bg-white dark:bg-slateDark-900 border border-zinc-300 dark:border-zinc-700 font-mono text-[11px] outline-none focus:border-sky-500"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[10px] text-zinc-400">Dica: Para funcionar automaticamente em todos os celulares sem configurar no aparelho, cole esse mesmo JSON na linha <code>GITHUB_FIREBASE_CONFIG</code> dentro do <code>index.html</code> no seu GitHub.</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="clearCustomCloudConfig()" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-rose-500 hover:bg-rose-500/10">Limpar</button>
+            <button type="button" onclick="saveCustomCloudConfig()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm transition">Conectar Agora</button>
+          </div>
+        </div>
       </div>
 
       <div id="saved-clients-list" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
@@ -1287,53 +1313,164 @@
   <textarea id="clipboard-helper" class="fixed -left-[9999px] top-0 opacity-0" readonly></textarea>
 
   <!-- Firebase Cloud Integration + Application Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDocs, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     // =========================================================================
     // 0. FIREBASE CLOUD DATABASE SETUP (MULTI-DEVICE REAL-TIME SYNC)
     // =========================================================================
+    // SE VOCÊ HOSPEDAR NO GITHUB PAGES: cole abaixo o objeto firebaseConfig do seu projeto Firebase
+    // para que todos os alunos (Android, iOS e PC) conectem automaticamente na nuvem!
+    const GITHUB_FIREBASE_CONFIG = null;
+
+    const STORAGE_KEY_CLOUD_CFG = 'miguel_oliveira_cloud_cfg_v1';
     let db = null;
     let auth = null;
     let currentUser = null;
     let cloudInitPromise = null;
     let unsubscribeCloudListener = null;
     let cloudAssessments = [];
+    let firebaseModCache = null;
     const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'miguel-oliveira-consultoria';
+
+    async function loadFirebaseModules() {
+      if (firebaseModCache) return firebaseModCache;
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+      ]);
+      firebaseModCache = {
+        initializeApp: appMod.initializeApp,
+        getAuth: authMod.getAuth,
+        signInAnonymously: authMod.signInAnonymously,
+        signInWithCustomToken: authMod.signInWithCustomToken,
+        onAuthStateChanged: authMod.onAuthStateChanged,
+        getFirestore: fsMod.getFirestore,
+        doc: fsMod.doc,
+        setDoc: fsMod.setDoc,
+        getDocs: fsMod.getDocs,
+        deleteDoc: fsMod.deleteDoc,
+        collection: fsMod.collection,
+        onSnapshot: fsMod.onSnapshot
+      };
+      return firebaseModCache;
+    }
+
+    function resolveFirebaseConfig() {
+      // 1. Ambiente integrado (Canvas / Preview)
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+      }
+      // 2. Configuração fixa colada no arquivo do GitHub Pages
+      if (GITHUB_FIREBASE_CONFIG && typeof GITHUB_FIREBASE_CONFIG === 'object' && GITHUB_FIREBASE_CONFIG.apiKey) {
+        return GITHUB_FIREBASE_CONFIG;
+      }
+      // 3. Configuração salva pelo painel "Config. Nuvem"
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CLOUD_CFG);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey) return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function toggleCloudConfigBox(forceState) {
+      const box = document.getElementById('cloud-config-box');
+      if (!box) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : box.classList.contains('hidden');
+      box.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        const currentCfg = resolveFirebaseConfig();
+        const input = document.getElementById('custom-firebase-json-input');
+        if (input && currentCfg) {
+          input.value = JSON.stringify(currentCfg, null, 2);
+        }
+      }
+    }
+
+    async function saveCustomCloudConfig() {
+      const raw = (document.getElementById('custom-firebase-json-input')?.value || '').trim();
+      if (!raw) {
+        showToast('Cole o objeto firebaseConfig antes de conectar.', 'error');
+        return;
+      }
+      try {
+        // Permite colar tanto JSON estrito quanto formato JS literal (ex: { apiKey: "..." })
+        let parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (_) {
+          const cleaned = raw
+            .replace(/^(const|let|var)\s+\w+\s*=\s*/, '')
+            .replace(/;\s*$/, '')
+            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+            .replace(/'/g, '"');
+          parsed = JSON.parse(cleaned);
+        }
+        if (!parsed || !parsed.apiKey || !parsed.projectId) {
+          showToast('Configuração inválida: verifique se contém apiKey e projectId.', 'error');
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY_CLOUD_CFG, JSON.stringify(parsed));
+        cloudInitPromise = null;
+        db = null;
+        auth = null;
+        currentUser = null;
+        const ok = await initCloudDatabase();
+        if (ok) {
+          toggleCloudConfigBox(false);
+          showToast('Nuvem conectada com sucesso! Sincronizando avaliações...', 'success');
+        } else {
+          showToast('Não foi possível autenticar no Firebase. Verifique o Login Anônimo.', 'error');
+        }
+      } catch (err) {
+        showToast('Formato inválido. Cole o objeto firebaseConfig completo.', 'error');
+      }
+    }
+
+    function clearCustomCloudConfig() {
+      localStorage.removeItem(STORAGE_KEY_CLOUD_CFG);
+      const input = document.getElementById('custom-firebase-json-input');
+      if (input) input.value = '';
+      cloudInitPromise = null;
+      db = null;
+      auth = null;
+      currentUser = null;
+      updateCloudPill(false, 'Config. Removida');
+      showToast('Configuração personalizada removida.', 'info');
+    }
 
     function initCloudDatabase() {
       if (cloudInitPromise) return cloudInitPromise;
 
       cloudInitPromise = (async () => {
         try {
-          if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-            updateCloudPill(false, 'Sem Config Nuvem');
+          const firebaseConfig = resolveFirebaseConfig();
+          if (!firebaseConfig) {
+            updateCloudPill(false, 'Configurar Nuvem');
             return false;
           }
-          const firebaseConfig = typeof __firebase_config === 'string'
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
 
-          const app = initializeApp(firebaseConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
+          const fb = await loadFirebaseModules();
+          const app = fb.initializeApp(firebaseConfig);
+          auth = fb.getAuth(app);
+          db = fb.getFirestore(app);
 
           // Autentica obrigatoriamente antes de qualquer leitura ou escrita
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             try {
-              await signInWithCustomToken(auth, __initial_auth_token);
+              await fb.signInWithCustomToken(auth, __initial_auth_token);
             } catch (_) {
-              await signInAnonymously(auth);
+              await fb.signInAnonymously(auth);
             }
           } else {
-            await signInAnonymously(auth);
+            await fb.signInAnonymously(auth);
           }
 
           currentUser = auth.currentUser;
 
-          onAuthStateChanged(auth, (user) => {
+          fb.onAuthStateChanged(auth, (user) => {
             currentUser = user;
             if (user) {
               subscribeToCloudAssessments();
@@ -1347,7 +1484,7 @@
           return false;
         } catch (err) {
           console.warn('Erro ao conectar banco na nuvem:', err);
-          updateCloudPill(false, 'Modo Offline');
+          updateCloudPill(false, 'Erro Auth/Firebase');
           return false;
         }
       })();
@@ -1368,12 +1505,12 @@
     }
 
     function subscribeToCloudAssessments() {
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !firebaseModCache) return;
       if (unsubscribeCloudListener) {
         unsubscribeCloudListener();
       }
-      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
-      unsubscribeCloudListener = onSnapshot(
+      const colRef = firebaseModCache.collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
+      unsubscribeCloudListener = firebaseModCache.onSnapshot(
         colRef,
         (snapshot) => {
           const items = [];
@@ -1399,31 +1536,6 @@
       );
     }
 
-    async function forceRefreshCloudAssessments() {
-      await initCloudDatabase();
-      if (!db || !currentUser) {
-        showToast('Não foi possível conectar ao servidor na nuvem.', 'error');
-        return;
-      }
-      try {
-        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
-        const snap = await getDocs(colRef);
-        const items = [];
-        snap.forEach((docSnap) => {
-          const data = docSnap.data();
-          if (data && data.id) items.push(data);
-        });
-        items.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
-        cloudAssessments = items;
-        updateCloudPill(true, `Nuvem Ativa (${items.length})`);
-        updateSavedClientsBadge();
-        renderSavedClientsList();
-        showToast(`Sincronizado! ${items.length} avaliação(ões) encontrada(s) na nuvem.`, 'success');
-      } catch (err) {
-        showToast('Falha ao atualizar avaliações da nuvem.', 'error');
-      }
-    }
-
     function compressDataUrlForFirestore(dataUrl, maxDim = 480, quality = 0.52) {
       return new Promise((resolve) => {
         if (!dataUrl) {
@@ -1446,7 +1558,7 @@
 
     async function saveAssessmentToCloud(assessmentObj) {
       await initCloudDatabase();
-      if (!db || !currentUser) return false;
+      if (!db || !currentUser || !firebaseModCache) return false;
       try {
         // Garante que as 3 fotos juntas fiquem bem abaixo de 900KB (limite do Firestore é 1MB por documento)
         const compressedPhotos = { anterior: null, dorsal: null, lateral: null };
@@ -1459,7 +1571,7 @@
           if (rSrc) compressedRawPhotos[v] = await compressDataUrlForFirestore(rSrc, 460, 0.50);
         }
 
-        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'avaliacoes', assessmentObj.id);
+        const docRef = firebaseModCache.doc(db, 'artifacts', appId, 'public', 'data', 'avaliacoes', assessmentObj.id);
         let cloudPayload = {
           ...assessmentObj,
           photos: compressedPhotos,
@@ -1481,7 +1593,7 @@
           };
         }
 
-        await setDoc(docRef, cloudPayload);
+        await firebaseModCache.setDoc(docRef, cloudPayload);
         return true;
       } catch (err) {
         console.warn('Falha ao gravar no banco na nuvem:', err);
@@ -1491,10 +1603,10 @@
 
     async function deleteAssessmentFromCloud(id) {
       await initCloudDatabase();
-      if (!db || !currentUser) return;
+      if (!db || !currentUser || !firebaseModCache) return;
       try {
-        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'avaliacoes', id);
-        await deleteDoc(docRef);
+        const docRef = firebaseModCache.doc(db, 'artifacts', appId, 'public', 'data', 'avaliacoes', id);
+        await firebaseModCache.deleteDoc(docRef);
       } catch (err) {
         console.warn('Erro ao remover da nuvem:', err);
       }
@@ -1990,7 +2102,7 @@
           };
           img.src = src;
         }
-        if (!isPersonalAuthenticated && logEl && src) {
+        if (logEl && src && !isPersonalAuthenticated) {
           logEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i> <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Foto carregada com sucesso! Pronta para envio ao Personal.</span>`;
         }
       });
@@ -2000,18 +2112,50 @@
       if (isPersonalAuthenticated) {
         isPersonalAuthenticated = false;
         applyRoleAccessUI();
-        goToStep(currentStep === 4 ? 3 : currentStep);
-        showToast('Modo Aluno ativado. Seção de Parecer & Laudo ocultada.', 'info');
+        goToStep(1);
+        showToast('Modo Aluno ativado. Área restrita do Personal bloqueada.', 'info');
       } else {
         const modal = document.getElementById('personal-auth-modal');
         const emailInput = document.getElementById('personal-email-input');
         const pinInput = document.getElementById('personal-pin-input');
-        if (emailInput) emailInput.value = personalConfig.email || '';
+        if (emailInput) emailInput.value = personalConfig.email || 'migueloliveirapersonal1@gmail.com';
         if (pinInput) pinInput.value = '';
         if (modal) {
           modal.classList.remove('hidden');
           modal.classList.add('flex');
           setTimeout(() => pinInput && pinInput.focus(), 100);
+        }
+      }
+    }
+
+    async function forceRefreshCloudAssessments(silent = false) {
+      await initCloudDatabase();
+      if (!db || !currentUser || !firebaseModCache) {
+        if (!silent) {
+          toggleCloudConfigBox(true);
+          showToast('Configure o Firebase no painel "Config. Nuvem" para conectar no GitHub Pages.', 'info');
+        }
+        return;
+      }
+      try {
+        const colRef = firebaseModCache.collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
+        const snap = await firebaseModCache.getDocs(colRef);
+        const items = [];
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data && data.id) items.push(data);
+        });
+        items.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+        cloudAssessments = items;
+        updateCloudPill(true, `Nuvem Ativa (${items.length})`);
+        updateSavedClientsBadge();
+        renderSavedClientsList();
+        if (!silent) {
+          showToast(`Sincronizado! ${items.length} avaliação(ões) encontrada(s) na nuvem.`, 'success');
+        }
+      } catch (err) {
+        if (!silent) {
+          showToast('Falha ao atualizar avaliações da nuvem.', 'error');
         }
       }
     }
@@ -3244,7 +3388,7 @@
       const modal = document.getElementById('clients-modal');
       if (!modal) return;
       if (show) {
-        forceRefreshCloudAssessments();
+        forceRefreshCloudAssessments(true);
         renderSavedClientsList();
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -3684,6 +3828,9 @@
     window.confirmChangePin = confirmChangePin;
     window.submitStudentAssessmentToCloud = submitStudentAssessmentToCloud;
     window.forceRefreshCloudAssessments = forceRefreshCloudAssessments;
+    window.toggleCloudConfigBox = toggleCloudConfigBox;
+    window.saveCustomCloudConfig = saveCustomCloudConfig;
+    window.clearCustomCloudConfig = clearCustomCloudConfig;
     window.saveCurrentAssessment = saveCurrentAssessment;
     window.toggleClientsModal = toggleClientsModal;
     window.toggleDarkMode = toggleDarkMode;
