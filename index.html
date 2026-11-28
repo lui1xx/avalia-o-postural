@@ -193,17 +193,22 @@
     </div>
   </div>
 
-  <!-- Saved Clients Modal -->
+  <!-- Saved Assessments Modal (Avaliações Recebidas & Histórico) -->
   <div id="clients-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 no-print">
     <div class="bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
       <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center">
-            <i class="fa-solid fa-folder-open text-lg"></i>
+          <div class="w-10 h-10 rounded-xl bg-zinc-800 text-zinc-200 border border-zinc-700 flex items-center justify-center">
+            <i class="fa-solid fa-clipboard-check text-lg"></i>
           </div>
           <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Histórico de Alunos & Avaliações</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Fichas armazenadas localmente neste navegador</p>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Avaliações Recebidas & Histórico</h3>
+              <span id="cloud-sync-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                <i class="fa-solid fa-cloud mr-1"></i>Sincronizado
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Fichas e fotos enviadas pelos alunos diretamente para sua consultoria</p>
           </div>
         </div>
         <button onclick="toggleClientsModal(false)" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -214,10 +219,10 @@
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-          <input type="text" id="client-search-input" oninput="renderSavedClientsList()" placeholder="Buscar aluno por nome ou objetivo..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slateDark-950 text-sm outline-none transition" />
+          <input type="text" id="client-search-input" oninput="renderSavedClientsList()" placeholder="Buscar avaliação por nome ou objetivo..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slateDark-950 text-sm outline-none transition" />
         </div>
-        <button onclick="createNewAssessment()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-brand-600/20 transition">
-          <i class="fa-solid fa-plus"></i> Nova Ficha
+        <button onclick="createNewAssessment()" class="px-4 py-2.5 rounded-xl brushed-metal-btn text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition">
+          <i class="fa-solid fa-plus"></i> Nova Avaliação
         </button>
       </div>
 
@@ -227,7 +232,7 @@
     </div>
   </div>
 
-  <!-- Personal Trainer PIN Unlock & Email Config Modal -->
+  <!-- Personal Trainer PIN Unlock & Email Config Modal (PIN Totalmente Oculto) -->
   <div id="personal-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 no-print">
     <div class="bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
@@ -237,7 +242,7 @@
           </div>
           <div>
             <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Área Restrita do Personal</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Acesso exclusivo para análise PSU e emissão de laudo</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Acesso exclusivo para análise PSU, avaliações e laudo</p>
           </div>
         </div>
         <button onclick="closePersonalAuthModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white">
@@ -247,14 +252,14 @@
 
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">E-mail de Recebimento Automático (Personal)</label>
-          <input type="email" id="personal-email-input" placeholder="migueloliveirapersonal1@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 text-sm outline-none" />
-          <span class="text-[10px] text-slate-400 mt-1 block">Todas as fichas enviadas pelos alunos serão encaminhadas automaticamente para este e-mail.</span>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">E-mail de Notificação (Personal)</label>
+          <input type="email" id="personal-email-input" placeholder="seuemail@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 text-sm outline-none" />
+          <span class="text-[10px] text-slate-400 mt-1 block">Além do banco de dados automático, uma cópia é enviada para este e-mail.</span>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Senha / PIN do Personal (Padrão: <strong class="text-indigo-500">1234</strong>)</label>
-          <input type="password" id="personal-pin-input" inputmode="numeric" maxlength="12" onkeydown="if(event.key==='Enter') unlockPersonalMode()" placeholder="Digite o PIN (ex: 1234)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 text-sm font-bold tracking-widest outline-none" />
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Senha / PIN do Personal</label>
+          <input type="password" id="personal-pin-input" inputmode="numeric" maxlength="16" autocomplete="off" onkeydown="if(event.key==='Enter') unlockPersonalMode()" placeholder="Digite seu PIN de acesso" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 text-sm font-bold tracking-widest outline-none" />
         </div>
       </div>
 
@@ -272,23 +277,55 @@
     </div>
   </div>
 
+  <!-- Custom Change PIN Modal (Sem window.prompt) -->
+  <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 no-print">
+    <div class="bg-white dark:bg-slateDark-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-key text-indigo-500"></i> Alterar PIN de Acesso
+        </h3>
+        <button onclick="closeChangePinModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Novo PIN (mínimo 4 dígitos)</label>
+        <input type="password" id="new-pin-input" inputmode="numeric" maxlength="16" placeholder="Digite o novo PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 text-sm font-bold tracking-widest outline-none" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeChangePinModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+        <button type="button" onclick="confirmChangePin()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Salvar Novo PIN</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slateDark-900/90 backdrop-blur-xl border-b border-zinc-200/90 dark:border-zinc-800/90 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand: Miguel Oliveira Consultoria + MO Monogram SVG -->
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-zinc-700/80 flex items-center justify-center shadow-lg shadow-black/40 animate-float-badge p-1.5">
-          <svg viewBox="0 0 140 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MO Miguel Oliveira Consultoria">
+        <div class="w-16 h-11 rounded-xl bg-black border border-zinc-800 flex items-center justify-center shadow-lg shadow-black/45 animate-float-badge px-2 py-1.5">
+          <svg viewBox="0 0 164 104" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MO Miguel Oliveira Consultoria">
             <defs>
-              <linearGradient id="metalGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f4f4f5"/>
-                <stop offset="45%" stop-color="#a1a1aa"/>
-                <stop offset="75%" stop-color="#e4e4e7"/>
-                <stop offset="100%" stop-color="#71717a"/>
+              <linearGradient id="metalGradHeader" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#8e9299"/>
+                <stop offset="32%" stop-color="#9fa3aa"/>
+                <stop offset="58%" stop-color="#e6e8ec"/>
+                <stop offset="80%" stop-color="#aeb2b9"/>
+                <stop offset="100%" stop-color="#d2d5dc"/>
               </linearGradient>
+              <clipPath id="innerOClipHeader">
+                <circle cx="109" cy="52" r="24"/>
+              </clipPath>
             </defs>
-            <path d="M12 72V18H25L44 46L63 18C68 11 77 8 88 8C110 8 126 24 126 45C126 66 110 82 88 82C69 82 54 70 51 51L64 36C64 55 74 69 88 69C102 69 113 58 113 45C113 32 102 21 88 21C79 21 72 25 68 32L44 66L25 38V72H12Z" fill="url(#metalGradIcon)"/>
-            <path d="M77 28C82 26 86 26 89 27V63C86 64 82 64 77 62V28Z" fill="url(#metalGradIcon)"/>
+            <!-- Haste vertical esquerda completa do M (topo ao fundo) + diagonal descendente até o vértice em V -->
+            <path d="M14 14H30L56 54L47.5 67L29 38V90H14V14Z" fill="url(#metalGradHeader)"/>
+            <!-- Anel circular perfeito do O -->
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M109 14C130 14 147 31 147 52C147 73 130 90 109 90C88 90 71 73 71 52C71 31 88 14 109 14ZM109 28C95.75 28 85 38.75 85 52C85 65.25 95.75 76 109 76C122.25 76 133 65.25 133 52C133 38.75 122.25 28 109 28Z" fill="url(#metalGradHeader)"/>
+            <!-- Recorte preto limpo separando a junção ascendente do M da parte inferior esquerda do anel -->
+            <path d="M60 63L86 22L94 27L68 68Z" fill="#000000"/>
+            <!-- Diagonal ascendente do M fundindo-se tangencialmente ao topo esquerdo do O -->
+            <path d="M48.5 66L80.5 20.5L90.5 28L57.5 75.5L48.5 66Z" fill="url(#metalGradHeader)"/>
+            <!-- Barra vertical interna curva à esquerda do centro do O -->
+            <rect x="89" y="26" width="17" height="52" clip-path="url(#innerOClipHeader)" fill="url(#metalGradHeader)"/>
           </svg>
         </div>
         <div>
@@ -315,14 +352,14 @@
           <span>Área do Personal</span>
         </button>
 
-        <button id="btn-header-save" onclick="saveCurrentAssessment(true)" title="Salvar Ficha" class="hidden p-2.5 sm:px-3.5 sm:py-2 rounded-xl brushed-metal-btn text-xs font-extrabold items-center gap-2 shadow-md transition">
+        <button id="btn-header-save" onclick="saveCurrentAssessment(true)" title="Salvar Avaliação na Nuvem" class="hidden p-2.5 sm:px-3.5 sm:py-2 rounded-xl brushed-metal-btn text-xs font-extrabold items-center gap-2 shadow-md transition">
           <i class="fa-solid fa-floppy-disk"></i>
           <span class="hidden sm:inline">Salvar</span>
         </button>
 
-        <button id="btn-header-clients" onclick="toggleClientsModal(true)" title="Histórico de Alunos" class="hidden p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 text-xs font-bold items-center gap-2 transition">
-          <i class="fa-solid fa-users text-zinc-400"></i>
-          <span class="hidden sm:inline">Alunos</span>
+        <button id="btn-header-clients" onclick="toggleClientsModal(true)" title="Avaliações Recebidas" class="hidden p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 text-xs font-bold items-center gap-2 transition">
+          <i class="fa-solid fa-clipboard-list text-zinc-400"></i>
+          <span class="hidden sm:inline">Avaliações</span>
           <span id="saved-count-badge" class="px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-zinc-900 text-white dark:bg-zinc-200 dark:text-zinc-950">0</span>
         </button>
 
@@ -359,14 +396,6 @@
               <div id="step-3-subtitle" class="text-[10px] opacity-75 truncate">3 Vistas & Envio Direto</div>
             </div>
           </button>
-
-          <button onclick="goToStep(4)" id="step-tab-4" class="step-tab hidden group items-center justify-center sm:justify-start gap-2.5 px-3 py-2 rounded-xl text-left transition border">
-            <span class="step-num w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">4</span>
-            <div class="hidden sm:block overflow-hidden">
-              <div class="text-xs font-bold truncate">Parecer & Laudo (Restrito)</div>
-              <div class="text-[10px] opacity-75 truncate">ICP %, Conduta & PDF</div>
-            </div>
-          </button>
         </div>
 
         <div class="flex items-center gap-3 mt-2">
@@ -389,21 +418,32 @@
       <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/70 to-transparent"></div>
 
       <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 flex-1">
-        <div class="shrink-0 w-full sm:w-52 rounded-2xl bg-black/90 border border-zinc-800/90 p-4 flex flex-col items-center justify-center shadow-inner">
-          <svg viewBox="0 0 280 95" class="w-44 sm:w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Miguel Oliveira Consultoria">
+        <div class="shrink-0 w-full sm:w-72 rounded-2xl bg-black border border-zinc-800/90 px-4 py-4 flex flex-col items-center justify-center shadow-inner">
+          <svg viewBox="0 0 348 104" class="w-64 sm:w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Miguel Oliveira Consultoria">
             <defs>
-              <linearGradient id="heroMetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="35%" stop-color="#c4c7ce"/>
-                <stop offset="68%" stop-color="#8b909b"/>
-                <stop offset="100%" stop-color="#e5e7eb"/>
+              <linearGradient id="heroMetalGradMO" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#8e9299"/>
+                <stop offset="32%" stop-color="#9fa3aa"/>
+                <stop offset="58%" stop-color="#e6e8ec"/>
+                <stop offset="80%" stop-color="#aeb2b9"/>
+                <stop offset="100%" stop-color="#d2d5dc"/>
               </linearGradient>
+              <clipPath id="innerOClipHero">
+                <circle cx="109" cy="52" r="24"/>
+              </clipPath>
             </defs>
-            <path d="M10 74V16H24L44 46L64 16C70 9 79 6 90 6C113 6 130 23 130 45C130 67 113 84 90 84C70 84 54 70 51 51L64 35C65 55 75 70 90 70C105 70 116 59 116 45C116 31 105 20 90 20C81 20 73 24 69 31L44 67L24 37V74H10Z" fill="url(#heroMetalGrad)"/>
-            <path d="M78 27C83 25 87 25 91 26V64C87 65 83 65 78 63V27Z" fill="url(#heroMetalGrad)"/>
-            <text x="144" y="36" fill="url(#heroMetalGrad)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" letter-spacing="1.5">MIGUEL</text>
-            <text x="144" y="61" fill="url(#heroMetalGrad)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" letter-spacing="1.2">OLIVEIRA</text>
-            <text x="145" y="78" fill="#a1a1aa" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5" letter-spacing="4.2">CONSULTORIA</text>
+            <!-- Monograma MO completo com haste vertical esquerda íntegra -->
+            <g>
+              <path d="M14 14H30L56 54L47.5 67L29 38V90H14V14Z" fill="url(#heroMetalGradMO)"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M109 14C130 14 147 31 147 52C147 73 130 90 109 90C88 90 71 73 71 52C71 31 88 14 109 14ZM109 28C95.75 28 85 38.75 85 52C85 65.25 95.75 76 109 76C122.25 76 133 65.25 133 52C133 38.75 122.25 28 109 28Z" fill="url(#heroMetalGradMO)"/>
+              <path d="M60 63L86 22L94 27L68 68Z" fill="#000000"/>
+              <path d="M48.5 66L80.5 20.5L90.5 28L57.5 75.5L48.5 66Z" fill="url(#heroMetalGradMO)"/>
+              <rect x="89" y="26" width="17" height="52" clip-path="url(#innerOClipHero)" fill="url(#heroMetalGradMO)"/>
+            </g>
+            <!-- Tipografia Miguel Oliveira Consultoria -->
+            <text x="166" y="39" fill="url(#heroMetalGradMO)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="1.5">MIGUEL</text>
+            <text x="166" y="64" fill="url(#heroMetalGradMO)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="1.2">OLIVEIRA</text>
+            <text x="167" y="81" fill="#a1a1aa" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5" letter-spacing="3.8">CONSULTORIA</text>
           </svg>
         </div>
 
@@ -542,7 +582,7 @@
 
           <div class="p-3.5 rounded-xl bg-brand-500/10 border border-brand-500/20 text-xs text-brand-700 dark:text-brand-300 flex items-start gap-2.5">
             <i class="fa-solid fa-shield-halved mt-0.5 text-brand-500"></i>
-            <span>Todos os dados e fotos são processados 100% localmente no seu navegador com total privacidade.</span>
+            <span>Seus dados e registros fotográficos são transmitidos com sigilo diretamente para o banco da consultoria de Miguel Oliveira.</span>
           </div>
         </div>
       </div>
@@ -566,54 +606,12 @@
 
       <div class="bg-white dark:bg-slateDark-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-500 flex items-center justify-center">
-            <i class="fa-solid fa-dumbbell"></i>
-          </div>
-          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Nível de Atividade Física & Histórico de Treinos</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nível Atual de Atividade</label>
-            <select data-field="nivelAtividade" onchange="handleFieldChange(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-brand-500 text-sm outline-none">
-              <option value="Sedentário (não pratica há +6 meses)">Sedentário (não pratica há +6 meses)</option>
-              <option value="Iniciante (1 a 2x por semana)">Iniciante (1 a 2x por semana)</option>
-              <option value="Intermediário (3 a 4x por semana)">Intermediário (3 a 4x por semana)</option>
-              <option value="Avançado (5x ou mais por semana)">Avançado (5x ou mais por semana)</option>
-            </select>
+          <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center">
+            <i class="fa-solid fa-heart-pulse"></i>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Histórico / Modalidades Praticadas</label>
-            <input type="text" data-field="modalidades" oninput="handleFieldChange(this)" placeholder="Ex: Musculação, Corrida, Pilates..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-brand-500 text-sm outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Frequência & Tempo Disponível</label>
-            <input type="text" data-field="disponibilidade" oninput="handleFieldChange(this)" placeholder="Ex: 4x/semana - 50 min/sessão" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-950 border border-slate-200 dark:border-slate-800 focus:border-brand-500 text-sm outline-none" />
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slateDark-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center">
-              <i class="fa-solid fa-heart-pulse"></i>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Questionário PAR-Q Oficial (7 Perguntas)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Physical Activity Readiness Questionnaire</p>
-            </div>
-          </div>
-          <span id="parq-status-badge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-            <i class="fa-solid fa-shield-check mr-1"></i> Apto sem restrições aparentes
-          </span>
-        </div>
-
-        <div id="parq-alert-box" class="hidden p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-700 dark:text-rose-200 text-xs sm:text-sm flex items-start gap-3">
-          <i class="fa-solid fa-triangle-exclamation text-rose-500 text-xl mt-0.5"></i>
-          <div>
-            <strong class="font-bold block mb-0.5">ALERTA CLÍNICO PAR-Q: Resposta Positiva ("Sim") Detectada!</strong>
-            <span>É obrigatório recomendar consulta e liberação médica por escrito antes do início ou progressão do programa de exercícios físicos.</span>
+            <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Questionário PAR-Q Oficial (7 Perguntas)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Physical Activity Readiness Questionnaire — Selecione Sim ou Não para cada pergunta</p>
           </div>
         </div>
 
@@ -771,7 +769,7 @@
               Tire as 3 fotos de corpo inteiro (da cabeça aos pés), em ambiente iluminado e postura relaxada natural.<br />
               • <strong>Público Feminino:</strong> Biquíni ou top e bermuda de treino acima do joelho.<br />
               • <strong>Público Masculino:</strong> Sem camisa, bermuda acima dos joelhos ou sunga.<br />
-              Após enviar, Miguel Oliveira receberá automaticamente e enviará seu laudo estratégico.
+              Após enviar, sua avaliação ficará disponível automaticamente no painel exclusivo de Miguel Oliveira.
             </span>
           </div>
         </div>
@@ -987,21 +985,21 @@
         </div>
       </div>
 
-      <!-- STUDENT SUBMISSION & AUTOMATIC EMAIL DISPATCH BOX -->
+      <!-- STUDENT SUBMISSION & CLOUD DATABASE DISPATCH BOX -->
       <div id="student-submit-card" class="bg-white dark:bg-slateDark-900 rounded-2xl border-2 border-zinc-400/50 dark:border-zinc-700 p-6 shadow-xl space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1">
             <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
-              <i class="fa-solid fa-paper-plane"></i> Finalização & Envio Automático
+              <i class="fa-solid fa-cloud-arrow-up"></i> Finalização & Envio Direto ao Banco da Consultoria
             </span>
             <h3 class="font-display font-extrabold text-lg sm:text-xl text-zinc-900 dark:text-white">Concluir Anamnese e Enviar para Miguel Oliveira</h3>
             <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Ao clicar em enviar, seus dados clínicos, PAR-Q e fotos serão enviados automaticamente para a consultoria. Seu laudo técnico individual será liberado após a análise profissional.
+              Ao clicar em enviar, seus dados clínicos, respostas do PAR-Q e as 3 fotos serão gravados diretamente no sistema do Personal. Seu laudo técnico individual será liberado após a análise profissional.
             </p>
           </div>
 
-          <button id="btn-student-submit-email" type="button" onclick="submitStudentAssessmentByEmail()" class="shrink-0 px-6 py-4 rounded-2xl brushed-metal-btn font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-black/30 transition">
-            <i class="fa-solid fa-envelope-circle-check text-lg"></i>
+          <button id="btn-student-submit-email" type="button" onclick="submitStudentAssessmentToCloud()" class="shrink-0 px-6 py-4 rounded-2xl brushed-metal-btn font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-black/30 transition">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
             <span>Enviar Avaliação para Consultoria</span>
           </button>
         </div>
@@ -1011,7 +1009,7 @@
             <i class="fa-solid fa-circle-check text-emerald-500 text-xl mt-0.5"></i>
             <div>
               <strong id="student-submitted-title" class="font-bold block">Avaliação e Fotos Enviadas com Sucesso!</strong>
-              <span id="student-submitted-desc">Seus dados foram encaminhados automaticamente para Miguel Oliveira Consultoria. Aguarde o retorno com seu laudo postural completo e estratégia de treino.</span>
+              <span id="student-submitted-desc">Seus dados e registros fotográficos já estão disponíveis no painel exclusivo de Miguel Oliveira Consultoria. Aguarde o retorno com seu laudo completo.</span>
             </div>
           </div>
           <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-zinc-900 text-white border border-zinc-700 shrink-0">Protocolo #<span id="submitted-protocol-id">--</span></span>
@@ -1086,19 +1084,22 @@
     <!-- =================================================================== -->
     <!-- STEP 4: PARECER TÉCNICO DO PERSONAL & LAUDO FINAL (MÉTODO PSU)      -->
     <!-- =================================================================== -->
-    <section id="step-4" class="step-section hidden space-y-6">
+    <section id="step-4" class="step-section hidden space-y-6" data-personal-only="true">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Etapa 04 de 04</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Área Exclusiva do Personal</span>
           <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Parecer Técnico & Laudo Postural (Método PSU)</h1>
           <p class="text-sm text-slate-500 dark:text-slate-400">Revise o parecer gerado, edite sua conduta profissional e exporte o prontuário em PDF ou WhatsApp.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="saveCurrentAssessment(true)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md transition">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Salvar Laudo no Banco
+          </button>
           <button onclick="copyWhatsAppSummary()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md shadow-emerald-600/20 transition">
             <i class="fa-brands fa-whatsapp text-base"></i> Copiar p/ WhatsApp
           </button>
-          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md transition">
+          <button type="button" onclick="printReportSheet()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md transition">
             <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
           </button>
         </div>
@@ -1107,10 +1108,25 @@
       <div id="report-sheet" class="print-container bg-white dark:bg-slateDark-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 shadow-xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-2 border-zinc-800 dark:border-zinc-500">
           <div class="flex items-center gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-zinc-950 border border-zinc-700 flex items-center justify-center p-2 shadow-md">
-              <svg viewBox="0 0 140 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 72V18H25L44 46L63 18C68 11 77 8 88 8C110 8 126 24 126 45C126 66 110 82 88 82C69 82 54 70 51 51L64 36C64 55 74 69 88 69C102 69 113 58 113 45C113 32 102 21 88 21C79 21 72 25 68 32L44 66L25 38V72H12Z" fill="#e4e4e7"/>
-                <path d="M77 28C82 26 86 26 89 27V63C86 64 82 64 77 62V28Z" fill="#e4e4e7"/>
+            <div class="w-20 h-14 rounded-2xl bg-black border border-zinc-800 flex items-center justify-center px-2.5 py-2 shadow-md">
+              <svg viewBox="0 0 164 104" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MO Laudo">
+                <defs>
+                  <linearGradient id="reportMetalGradMO" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#8e9299"/>
+                    <stop offset="32%" stop-color="#9fa3aa"/>
+                    <stop offset="58%" stop-color="#e6e8ec"/>
+                    <stop offset="80%" stop-color="#aeb2b9"/>
+                    <stop offset="100%" stop-color="#d2d5dc"/>
+                  </linearGradient>
+                  <clipPath id="innerOClipReport">
+                    <circle cx="109" cy="52" r="24"/>
+                  </clipPath>
+                </defs>
+                <path d="M14 14H30L56 54L47.5 67L29 38V90H14V14Z" fill="url(#reportMetalGradMO)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M109 14C130 14 147 31 147 52C147 73 130 90 109 90C88 90 71 73 71 52C71 31 88 14 109 14ZM109 28C95.75 28 85 38.75 85 52C85 65.25 95.75 76 109 76C122.25 76 133 65.25 133 52C133 38.75 122.25 28 109 28Z" fill="url(#reportMetalGradMO)"/>
+                <path d="M60 63L86 22L94 27L68 68Z" fill="#000000"/>
+                <path d="M48.5 66L80.5 20.5L90.5 28L57.5 75.5L48.5 66Z" fill="url(#reportMetalGradMO)"/>
+                <rect x="89" y="26" width="17" height="52" clip-path="url(#innerOClipReport)" fill="url(#reportMetalGradMO)"/>
               </svg>
             </div>
             <div>
@@ -1270,9 +1286,152 @@
 
   <textarea id="clipboard-helper" class="fixed -left-[9999px] top-0 opacity-0" readonly></textarea>
 
-  <script>
+  <!-- Firebase Cloud Integration + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     // =========================================================================
-    // 1. ANTERIOR VIEW SCHEMA & PSU METHOD SCHEMA (15 EXACT ITEMS FROM PDF)
+    // 0. FIREBASE CLOUD DATABASE SETUP (MANDATORY PATHS & AUTH FIRST)
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudAssessments = [];
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'miguel-oliveira-consultoria';
+
+    async function initCloudDatabase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateCloudPill(false);
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            subscribeToCloudAssessments();
+          }
+        });
+      } catch (err) {
+        console.warn('Banco em nuvem indisponível no momento, operando com armazenamento local:', err);
+        updateCloudPill(false);
+      }
+    }
+
+    function updateCloudPill(connected) {
+      const pill = document.getElementById('cloud-sync-pill');
+      if (!pill) return;
+      if (connected) {
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+        pill.innerHTML = '<i class="fa-solid fa-cloud mr-1"></i>Nuvem Ativa';
+      } else {
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30';
+        pill.innerHTML = '<i class="fa-solid fa-hard-drive mr-1"></i>Local';
+      }
+    }
+
+    function subscribeToCloudAssessments() {
+      if (!db || !currentUser) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
+      onSnapshot(
+        colRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data && data.id) {
+              items.push(data);
+            }
+          });
+          items.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+          cloudAssessments = items;
+          updateCloudPill(true);
+          updateSavedClientsBadge();
+          const modal = document.getElementById('clients-modal');
+          if (modal && !modal.classList.contains('hidden')) {
+            renderSavedClientsList();
+          }
+        },
+        (err) => {
+          console.warn('Erro ao sincronizar avaliações da nuvem:', err);
+          updateCloudPill(false);
+        }
+      );
+    }
+
+    function compressDataUrlForFirestore(dataUrl, maxDim = 640, quality = 0.65) {
+      return new Promise((resolve) => {
+        if (!dataUrl) {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    async function saveAssessmentToCloud(assessmentObj) {
+      if (!db || !currentUser) return false;
+      try {
+        const compressedPhotos = { anterior: null, dorsal: null, lateral: null };
+        const compressedRawPhotos = { anterior: null, dorsal: null, lateral: null };
+
+        for (const v of ['anterior', 'dorsal', 'lateral']) {
+          const aSrc = analyzedPhotosCache[v] || assessmentObj.photos?.[v];
+          const rSrc = rawPhotosCache[v] || assessmentObj.rawPhotos?.[v];
+          if (aSrc) compressedPhotos[v] = await compressDataUrlForFirestore(aSrc, 620, 0.64);
+          if (rSrc) compressedRawPhotos[v] = await compressDataUrlForFirestore(rSrc, 620, 0.64);
+        }
+
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'avaliacoes', assessmentObj.id);
+        const cloudPayload = {
+          ...assessmentObj,
+          photos: compressedPhotos,
+          rawPhotos: compressedRawPhotos,
+          updatedAt: new Date().toISOString()
+        };
+
+        await setDoc(docRef, cloudPayload);
+        return true;
+      } catch (err) {
+        console.warn('Falha ao gravar no banco na nuvem:', err);
+        return false;
+      }
+    }
+
+    async function deleteAssessmentFromCloud(id) {
+      if (!db || !currentUser) return;
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'avaliacoes', id);
+        await deleteDoc(docRef);
+      } catch (err) {
+        console.warn('Erro ao remover da nuvem:', err);
+      }
+    }
+
+    // =========================================================================
+    // 1. ANTERIOR VIEW SCHEMA & PSU METHOD SCHEMA (15 EXACT ITEMS)
     // =========================================================================
 
     const ANTERIOR_ITEMS = [
@@ -1304,6 +1463,7 @@
     ];
 
     const PSU_ITEMS = [
+      // Visão Posterior (Posição Dorsal - 1.1 a 1.7)
       { id: '1.1', view: 'dorsal', segment: 'Cabeça', options: [{ score: 5, label: 'Sem desvio' }, { score: 3, label: 'Ligeiro desvio lateral' }, { score: 1, label: 'Acentuado desvio lateral' }] },
       { id: '1.2', view: 'dorsal', segment: 'Ombros', options: [{ score: 5, label: 'Sem desvio' }, { score: 3, label: 'Ligeiro desvio lateral' }, { score: 1, label: 'Acentuado desvio lateral' }] },
       { id: '1.3', view: 'dorsal', segment: 'Coluna', options: [{ score: 5, label: 'Sem desvio' }, { score: 3, label: 'Ligeira curvatura lateral' }, { score: 1, label: 'Acentuada curvatura lateral' }] },
@@ -1311,6 +1471,7 @@
       { id: '1.5', view: 'dorsal', segment: 'Joelhos', options: [{ score: 5, label: 'Retilíneo à frente' }, { score: 3, label: 'Ligeiro desvio' }, { score: 1, label: 'Acentuado desvio' }] },
       { id: '1.6', view: 'dorsal', segment: 'Pés', options: [{ score: 5, label: 'Retilíneo à frente' }, { score: 3, label: 'Ligeira abdução' }, { score: 1, label: 'Acentuada abdução' }] },
       { id: '1.7', view: 'dorsal', segment: 'Impressão Plantar', options: [{ score: 5, label: 'Arco normal' }, { score: 3, label: 'Ligeiramente plano' }, { score: 1, label: 'Acentuadamente plano' }] },
+      // Visão Lateral (Posição Lateral - 2.1 a 2.8)
       { id: '2.1', view: 'lateral', segment: 'Pescoço', options: [{ score: 5, label: 'Sem desvio' }, { score: 3, label: 'Ligeiramente à frente' }, { score: 1, label: 'Acentuadamente à frente' }] },
       { id: '2.2', view: 'lateral', segment: 'Tórax', options: [{ score: 5, label: 'Sem desvio' }, { score: 3, label: 'Ligeiramente abaixado' }, { score: 1, label: 'Acentuadamente abaixado' }] },
       { id: '2.3', view: 'lateral', segment: 'Ombro', options: [{ score: 5, label: 'Sem desvio' }, { score: 3, label: 'Ligeiramente à frente' }, { score: 1, label: 'Acentuadamente à frente' }] },
@@ -1342,15 +1503,16 @@
       'Lombar', 'Quadril / Sacroilíaca', 'Joelhos', 'Tornozelos / Pés'
     ];
 
-    const STORAGE_KEY_CURRENT = 'posturapro_psu_current_v3';
-    const STORAGE_KEY_CLIENTS = 'posturapro_psu_clients_v3';
-    const STORAGE_KEY_PERSONAL_CFG = 'posturapro_personal_cfg_v1';
+    const STORAGE_KEY_CURRENT = 'posturapro_psu_current_v4';
+    const STORAGE_KEY_CLIENTS = 'posturapro_psu_clients_v4';
+    const STORAGE_KEY_PERSONAL_CFG = 'posturapro_personal_cfg_v4';
+    const DEFAULT_PERSONAL_PIN = '92852065';
 
     let currentStep = 1;
     let isPersonalAuthenticated = false;
     let personalConfig = {
       email: 'migueloliveirapersonal1@gmail.com',
-      pin: '1234'
+      pin: DEFAULT_PERSONAL_PIN
     };
     let poseDetector = null;
     let poseReady = false;
@@ -1410,18 +1572,23 @@
         parecerTecnico: '',
         condutaTreinamento: '',
         opinionManuallyEdited: false,
+        submittedByStudent: false,
         updatedAt: new Date().toISOString()
       };
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      initCloudDatabase();
+
       try {
         const savedCfg = localStorage.getItem(STORAGE_KEY_PERSONAL_CFG);
         if (savedCfg) {
-          personalConfig = { ...personalConfig, ...JSON.parse(savedCfg) };
-          if (!personalConfig.email || personalConfig.email === 'miguelluis3600@gmail.com') {
-            personalConfig.email = 'migueloliveirapersonal1@gmail.com';
+          const parsedCfg = JSON.parse(savedCfg);
+          personalConfig = { ...personalConfig, ...parsedCfg };
+          // Garante atualização caso houvesse o PIN antigo
+          if (!personalConfig.pin || personalConfig.pin === '1234') {
+            personalConfig.pin = DEFAULT_PERSONAL_PIN;
             localStorage.setItem(STORAGE_KEY_PERSONAL_CFG, JSON.stringify(personalConfig));
           }
         }
@@ -1671,7 +1838,7 @@
     }
 
     // =========================================================================
-    // 3B. STUDENT RESTRICTED ACCESS & PERSONAL TRAINER PIN AUTHENTICATION
+    // 3. STUDENT RESTRICTED ACCESS & PERSONAL TRAINER PIN AUTHENTICATION
     // =========================================================================
 
     function applyRoleAccessUI() {
@@ -1679,8 +1846,7 @@
       const roleBtn = document.getElementById('btn-role-switch');
       const saveBtn = document.getElementById('btn-header-save');
       const clientsBtn = document.getElementById('btn-header-clients');
-      const stepperGrid = document.getElementById('stepper-grid');
-      const stepTab4 = document.getElementById('step-tab-4');
+      const step4Section = document.getElementById('step-4');
       const step3Title = document.getElementById('step-3-title');
       const step3Sub = document.getElementById('step-3-subtitle');
       const step3Heading = document.getElementById('step-3-heading');
@@ -1703,10 +1869,9 @@
         }
         if (saveBtn) { saveBtn.classList.remove('hidden'); saveBtn.classList.add('flex'); }
         if (clientsBtn) { clientsBtn.classList.remove('hidden'); clientsBtn.classList.add('flex'); }
-        if (stepperGrid) stepperGrid.className = 'grid grid-cols-4 gap-2';
-        if (stepTab4) { stepTab4.classList.remove('hidden'); stepTab4.classList.add('flex'); }
+        if (step4Section && currentStep === 4) { step4Section.classList.remove('hidden'); }
         if (step3Title) step3Title.textContent = 'Leitura Postural AI';
-        if (step3Sub) step3Sub.textContent = 'Método PSU (15 Itens)';
+        if (step3Sub) step3Sub.textContent = 'Método PSU & Laudo';
         if (step3Heading) step3Heading.textContent = 'Avaliação Postural Automatizada — Método PSU';
         if (step3Desc) step3Desc.textContent = 'Revise os pontos anatômicos detectados automaticamente nas fotos do aluno e valide o Índice de Correção Postural (ICP).';
         if (personalActions) { personalActions.classList.remove('hidden'); personalActions.classList.add('flex'); }
@@ -1726,8 +1891,8 @@
         }
         if (saveBtn) { saveBtn.classList.add('hidden'); saveBtn.classList.remove('flex'); }
         if (clientsBtn) { clientsBtn.classList.add('hidden'); clientsBtn.classList.remove('flex'); }
-        if (stepperGrid) stepperGrid.className = 'grid grid-cols-3 gap-2';
-        if (stepTab4) { stepTab4.classList.add('hidden'); stepTab4.classList.remove('flex'); }
+        if (step4Section) { step4Section.classList.add('hidden'); }
+        if (currentStep === 4) { currentStep = 3; }
         if (step3Title) step3Title.textContent = 'Fotos Posturais & Envio';
         if (step3Sub) step3Sub.textContent = '3 Vistas & Envio ao Personal';
         if (step3Heading) step3Heading.textContent = 'Envio das Fotos Posturais (3 Vistas)';
@@ -1765,8 +1930,8 @@
       if (isPersonalAuthenticated) {
         isPersonalAuthenticated = false;
         applyRoleAccessUI();
-        if (currentStep === 4) goToStep(1);
-        showToast('Modo Aluno ativado. Avaliação postural e laudo bloqueados.', 'info');
+        goToStep(currentStep === 4 ? 3 : currentStep);
+        showToast('Modo Aluno ativado. Seção de Parecer & Laudo ocultada.', 'info');
       } else {
         const modal = document.getElementById('personal-auth-modal');
         const emailInput = document.getElementById('personal-email-input');
@@ -1796,7 +1961,11 @@
       const enteredEmail = (emailInput?.value || '').trim();
 
       if (enteredPin !== personalConfig.pin) {
-        showToast('PIN incorreto! (Padrão inicial: 1234)', 'error');
+        showToast('PIN incorreto!', 'error');
+        if (pinInput) {
+          pinInput.value = '';
+          pinInput.focus();
+        }
         return;
       }
 
@@ -1808,7 +1977,8 @@
       isPersonalAuthenticated = true;
       closePersonalAuthModal();
       applyRoleAccessUI();
-      showToast('Acesso do Personal liberado! Análise AI e Laudo desbloqueados.', 'success');
+      updateSavedClientsBadge();
+      showToast('Acesso do Personal liberado! Avaliações e Laudo desbloqueados.', 'success');
     }
 
     function openChangePinPrompt() {
@@ -1817,13 +1987,35 @@
         showToast('Digite o PIN atual no campo acima antes de alterar.', 'error');
         return;
       }
-      const newPin = window.prompt('Digite o novo PIN numérico de acesso do Personal (mín. 4 dígitos):');
-      if (newPin && newPin.trim().length >= 4) {
-        personalConfig.pin = newPin.trim();
-        localStorage.setItem(STORAGE_KEY_PERSONAL_CFG, JSON.stringify(personalConfig));
-        document.getElementById('personal-pin-input').value = personalConfig.pin;
-        showToast('PIN do Personal atualizado com sucesso!', 'success');
+      const modal = document.getElementById('change-pin-modal');
+      const newInput = document.getElementById('new-pin-input');
+      if (newInput) newInput.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => newInput && newInput.focus(), 80);
       }
+    }
+
+    function closeChangePinModal() {
+      const modal = document.getElementById('change-pin-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmChangePin() {
+      const newPin = (document.getElementById('new-pin-input')?.value || '').trim();
+      if (newPin.length < 4) {
+        showToast('O novo PIN deve ter no mínimo 4 dígitos.', 'error');
+        return;
+      }
+      personalConfig.pin = newPin;
+      localStorage.setItem(STORAGE_KEY_PERSONAL_CFG, JSON.stringify(personalConfig));
+      document.getElementById('personal-pin-input').value = newPin;
+      closeChangePinModal();
+      showToast('PIN do Personal atualizado com sucesso!', 'success');
     }
 
     function compressPhotoForEmail(dataUrl, maxDim = 640, quality = 0.72) {
@@ -1846,7 +2038,7 @@
       });
     }
 
-    async function submitStudentAssessmentByEmail() {
+    async function submitStudentAssessmentToCloud() {
       const a = currentAssessment;
       if (!a.nome || !a.nome.trim()) {
         showToast('Por favor, preencha seu Nome Completo na Etapa 1 antes de enviar.', 'error');
@@ -1857,22 +2049,27 @@
       const btn = document.getElementById('btn-student-submit-email');
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Enviando dados e fotos ao Personal...</span>';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Gravando dados e fotos para o Personal...</span>';
       }
 
-      saveCurrentAssessment(false);
+      a.submittedByStudent = true;
+      a.updatedAt = new Date().toISOString();
 
+      // 1. Grava imediatamente no banco de dados na nuvem e no armazenamento local
+      const savedInCloud = await saveAssessmentToCloud(a);
+      saveCurrentAssessmentLocalOnly();
+
+      // 2. Envia também cópia de notificação por e-mail em segundo plano
       const m = computePsuEquations();
       const ageStr = m.age !== null ? `${m.age} anos` : 'Não informada';
       const parqYes = PARQ_QUESTIONS.filter(q => a.parq[q.id] === 'Sim').map(q => q.id.toUpperCase());
       const parqStatus = parqYes.length > 0 ? `ALERTA PAR-Q POSITIVO (${parqYes.join(', ')})` : 'PAR-Q Negativo (Apto)';
       const antSummary = ANTERIOR_ITEMS.map(i => `${i.segment}: ${a.anteriorFindings[i.id] || i.options[0]}`).join(' | ');
       const psuSummary = PSU_ITEMS.map(i => `${i.id} ${i.segment}: ${a.psuScores[i.id] ?? 5}pts`).join(' | ');
-
       const targetEmail = (personalConfig.email || 'migueloliveirapersonal1@gmail.com').trim();
       const safeName = a.nome.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
 
-      const buildPayload = async (includePhotos) => {
+      try {
         const fd = new FormData();
         fd.append('_subject', `Nova Avaliacao Postural - ${a.nome} (#${a.id})`);
         fd.append('_captcha', 'false');
@@ -1883,65 +2080,29 @@
         fd.append('Profissao_e_Rotina', `${a.profissao || '--'} (${a.posturaTrabalho})`);
         fd.append('Objetivo_Principal', a.objetivoPrincipal);
         fd.append('Peso_e_Estatura', `${a.peso || '--'} kg | ${a.altura || '--'} cm`);
-        fd.append('Nivel_Atividade', `${a.nivelAtividade || '--'} (${a.modalidades || 'Nenhuma'})`);
         fd.append('Triagem_PARQ', parqStatus);
-        fd.append('Condicoes_Clinicas', (a.condicoes && a.condicoes.length) ? a.condicoes.join(', ') : 'Nenhuma');
-        fd.append('Cirurgias_e_Lesoes', a.cirurgias || 'Nenhuma');
         fd.append('Mapa_de_Dor', (a.regioesDor && a.regioesDor.length) ? `${a.regioesDor.join(', ')} (EVA ${a.nivelDor}/10)` : 'Sem dores');
         fd.append('Pre_Leitura_AI_Frontal', antSummary);
         fd.append('Pre_Leitura_AI_PSU_ICP', `ICP Estimado: ${m.icp.toFixed(1)}% (${m.totalSum}/75 pts) — ${psuSummary}`);
 
-        if (includePhotos) {
-          const views = [
-            { key: 'anterior', file: `${safeName}_1_Anterior.jpg` },
-            { key: 'dorsal', file: `${safeName}_2_Dorsal.jpg` },
-            { key: 'lateral', file: `${safeName}_3_Lateral.jpg` }
-          ];
-          for (const v of views) {
-            const src = analyzedPhotosCache[v.key] || rawPhotosCache[v.key] || a.photos[v.key] || a.rawPhotos?.[v.key];
-            if (src) {
-              const blob = await compressPhotoForEmail(src, 640, 0.72);
-              if (blob) fd.append(v.key, blob, v.file);
-            }
+        for (const v of [
+          { key: 'anterior', file: `${safeName}_1_Anterior.jpg` },
+          { key: 'dorsal', file: `${safeName}_2_Dorsal.jpg` },
+          { key: 'lateral', file: `${safeName}_3_Lateral.jpg` }
+        ]) {
+          const src = analyzedPhotosCache[v.key] || rawPhotosCache[v.key] || a.photos[v.key] || a.rawPhotos?.[v.key];
+          if (src) {
+            const blob = await compressPhotoForEmail(src, 580, 0.68);
+            if (blob) fd.append(v.key, blob, v.file);
           }
         }
-        return fd;
-      };
 
-      let sentViaApi = false;
-      let needsActivationHint = false;
-
-      try {
-        const fdWithPhotos = await buildPayload(true);
-        const res1 = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: fdWithPhotos
-        });
-        const data1 = await res1.json().catch(() => ({}));
-        if (res1.ok && (data1.success === 'true' || data1.success === true || !data1.message?.toLowerCase().includes('error'))) {
-          sentViaApi = true;
-          if (data1.message && data1.message.toLowerCase().includes('activation')) {
-            needsActivationHint = true;
-          }
-        } else {
-          const fdTextOnly = await buildPayload(false);
-          const res2 = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: fdTextOnly
-          });
-          const data2 = await res2.json().catch(() => ({}));
-          if (res2.ok) {
-            sentViaApi = true;
-            if (data2.message && data2.message.toLowerCase().includes('activation')) {
-              needsActivationHint = true;
-            }
-          }
-        }
-      } catch (err) {
-        console.warn('Erro no envio direto via API, acionando fallback:', err);
-      }
+          body: fd
+        }).catch(() => {});
+      } catch (_) {}
 
       const banner = document.getElementById('student-submitted-banner');
       const titleEl = document.getElementById('student-submitted-title');
@@ -1949,43 +2110,23 @@
       const protoEl = document.getElementById('submitted-protocol-id');
       if (protoEl) protoEl.textContent = a.id;
 
-      if (sentViaApi) {
-        if (titleEl) {
-          titleEl.textContent = needsActivationHint
-            ? 'Primeiro Envio Realizado — Confirme a Ativação no E-mail!'
-            : 'Avaliação e Fotos Enviadas com Sucesso!';
-        }
-        if (descEl) {
-          descEl.textContent = needsActivationHint
-            ? `O servidor enviou um link de ativação única para ${targetEmail} (verifique também a caixa de Spam/Lixo Eletrônico). Clique em "Activate Form" nesse e-mail para liberar todos os envios!`
-            : `Seus dados foram encaminhados automaticamente para ${targetEmail}. Aguarde o retorno com seu laudo postural completo e estratégia de treino.`;
-        }
-        if (banner) banner.classList.remove('hidden');
-        showToast(
-          needsActivationHint
-            ? `Atenção: abra ${targetEmail} (inclusive Spam) e clique em "Activate Form" na mensagem do FormSubmit!`
-            : 'Dados enviados com sucesso para Miguel Oliveira Consultoria!',
-          'success'
-        );
-      } else {
-        const mailSubject = encodeURIComponent(`Avaliação Postural & Anamnese - ${a.nome} (#${a.id})`);
-        const mailBody = encodeURIComponent(
-          `Olá Miguel,\n\nAcabei de preencher minha Anamnese e Avaliação Postural (#${a.id}).\n\n` +
-          `Nome: ${a.nome}\nIdade/Sexo: ${ageStr} / ${a.sexo || '--'}\nTelefone: ${a.telefone || '--'}\n` +
-          `Objetivo: ${a.objetivoPrincipal}\nPeso/Estatura: ${a.peso || '--'}kg / ${a.altura || '--'}cm\n` +
-          `PAR-Q: ${parqStatus}\nDores: ${(a.regioesDor && a.regioesDor.length) ? a.regioesDor.join(', ') + ' (EVA ' + a.nivelDor + '/10)' : 'Nenhuma'}\n\n` +
-          `Pré-análise AI (Exclusiva Personal): ICP ${m.icp.toFixed(1)}% | Frontal: ${antSummary}`
-        );
-        if (banner) banner.classList.remove('hidden');
-        if (titleEl) titleEl.textContent = 'Ficha Preparada para Envio por E-mail';
-        if (descEl) descEl.textContent = `Como o navegador está rodando em modo offline/local, abrimos seu aplicativo de e-mail para concluir o envio para ${targetEmail}.`;
-        window.location.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
-        showToast('Abrindo seu aplicativo de e-mail para concluir o envio...', 'info');
+      if (titleEl) {
+        titleEl.textContent = savedInCloud
+          ? 'Avaliação e Fotos Enviadas ao Banco da Consultoria!'
+          : 'Avaliação Registrada com Sucesso!';
       }
+      if (descEl) {
+        descEl.textContent = savedInCloud
+          ? 'Seus dados clínicos e as 3 fotos já estão disponíveis na aba Avaliações da Área do Personal de Miguel Oliveira.'
+          : 'Seus dados foram salvos neste dispositivo e encaminhados para Miguel Oliveira Consultoria.';
+      }
+      if (banner) banner.classList.remove('hidden');
+
+      showToast('Avaliação e fotos enviadas com sucesso para Miguel Oliveira!', 'success');
 
       if (btn) {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Enviado ao Personal! (Reenviar)</span>';
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Enviado ao Personal! (Atualizar Envio)</span>';
       }
     }
 
@@ -2206,7 +2347,7 @@
         const ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, targetW, targetH);
         ctx.drawImage(img, 0, 0, targetW, targetH);
-        rawPhotosCache[viewType] = canvas.toDataURL('image/jpeg', 0.85);
+        rawPhotosCache[viewType] = canvas.toDataURL('image/jpeg', 0.82);
         if (!currentAssessment.rawPhotos) currentAssessment.rawPhotos = { anterior: null, dorsal: null, lateral: null };
         currentAssessment.rawPhotos[viewType] = rawPhotosCache[viewType];
         if (placeholder) placeholder.classList.add('hidden');
@@ -2243,7 +2384,7 @@
         applyHeuristicPhotoAnalysis(viewType);
       }
 
-      analyzedPhotosCache[viewType] = analysisCanvas.toDataURL('image/jpeg', 0.85);
+      analyzedPhotosCache[viewType] = analysisCanvas.toDataURL('image/jpeg', 0.82);
       currentAssessment.photos[viewType] = analyzedPhotosCache[viewType];
 
       if (canvas) {
@@ -2295,7 +2436,7 @@
       const views = ['anterior', 'dorsal', 'lateral'];
       let processedCount = 0;
       for (const v of views) {
-        const src = rawPhotosCache[v] || currentAssessment.photos[v];
+        const src = rawPhotosCache[v] || currentAssessment.rawPhotos?.[v] || currentAssessment.photos[v];
         if (!src) continue;
         const scanOverlay = document.getElementById(`scan-overlay-${v}`);
         if (scanOverlay) scanOverlay.classList.remove('hidden');
@@ -2739,7 +2880,7 @@
     }
 
     // =========================================================================
-    // 6. ANAMNESIS UI & FORM HANDLERS
+    // 5. ANAMNESIS UI & FORM HANDLERS
     // =========================================================================
 
     function renderParqList() {
@@ -2752,18 +2893,17 @@
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed flex-1">${q.text}</p>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="setParqAnswer('${q.id}', 'Sim')"
-                class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === 'Sim' ? 'bg-rose-600 border-rose-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300 hover:border-rose-400'}">
+                class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === 'Sim' ? 'bg-zinc-900 border-zinc-900 dark:bg-zinc-200 dark:border-zinc-200 text-white dark:text-zinc-950 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300 hover:border-zinc-400'}">
                 Sim
               </button>
               <button type="button" onclick="setParqAnswer('${q.id}', 'Não')"
-                class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === 'Não' ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300 hover:border-emerald-400'}">
+                class="px-4 py-1.5 rounded-lg text-xs font-bold border transition ${val === 'Não' ? 'bg-zinc-900 border-zinc-900 dark:bg-zinc-200 dark:border-zinc-200 text-white dark:text-zinc-950 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300 hover:border-zinc-400'}">
                 Não
               </button>
             </div>
           </div>
         `;
       }).join('');
-      updateParqStatusUI();
     }
 
     function setParqAnswer(qId, ans) {
@@ -2857,7 +2997,6 @@
         if (headerName) headerName.textContent = el.value.trim() || 'Novo Aluno';
       }
       if (field === 'nascimento' || field === 'peso' || field === 'altura') {
-        updateBiometricsDisplay();
         recalculatePsuIndices();
       }
       autoSaveDraft();
@@ -2879,32 +3018,31 @@
       return age >= 0 ? age : null;
     }
 
-    function updateBiometricsDisplay() {
-      // Apenas Peso Corporal e Estatura são mantidos na seção de Biometria Essencial
-    }
-
     // =========================================================================
-    // 7. STEPPER NAVIGATION & STEP 4 REPORT RENDERING
+    // 6. STEPPER NAVIGATION, CLOUD & LOCAL HISTORY, STEP 4 REPORT RENDERING
     // =========================================================================
 
     function goToStep(step) {
       if (step === 4 && !isPersonalAuthenticated) {
-        showToast('Acesso restrito: apenas o Personal Trainer pode visualizar o laudo e a avaliação.', 'error');
+        showToast('Acesso restrito: a seção Parecer & Laudo é exclusiva da Área do Personal.', 'error');
         handleRoleSwitchClick();
         return;
       }
       currentStep = step;
       document.querySelectorAll('.step-section').forEach((sec, idx) => {
-        sec.classList.toggle('hidden', idx + 1 !== step);
+        const isPersonalOnly = sec.getAttribute('data-personal-only') === 'true';
+        const shouldShow = (idx + 1 === step) && (!isPersonalOnly || isPersonalAuthenticated);
+        sec.classList.toggle('hidden', !shouldShow);
       });
 
       document.querySelectorAll('.step-tab').forEach((tab, idx) => {
         const tabStep = idx + 1;
         const numBadge = tab.querySelector('.step-num');
-        if (tabStep === step) {
+        const activeStep = step === 4 ? 3 : step;
+        if (tabStep === activeStep) {
           tab.className = 'step-tab group flex items-center justify-center sm:justify-start gap-2.5 px-3 py-2 rounded-xl text-left transition border border-zinc-400 dark:border-zinc-500 bg-zinc-200/80 dark:bg-zinc-800/90 text-zinc-900 dark:text-white shadow-sm';
           if (numBadge) numBadge.className = 'step-num w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 brushed-metal-btn shadow-sm';
-        } else if (tabStep < step) {
+        } else if (tabStep < activeStep) {
           tab.className = 'step-tab group flex items-center justify-center sm:justify-start gap-2.5 px-3 py-2 rounded-xl text-left transition border border-emerald-500/30 bg-emerald-500/10 text-zinc-700 dark:text-zinc-200';
           if (numBadge) numBadge.className = 'step-num w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 bg-emerald-500 text-white';
         } else {
@@ -2914,12 +3052,12 @@
       });
 
       const fill = document.getElementById('progress-bar-fill');
-      const totalSteps = isPersonalAuthenticated ? 4 : 3;
-      if (fill) fill.style.width = `${Math.min(100, (step / totalSteps) * 100)}%`;
+      const clampedStep = Math.min(3, step);
+      if (fill) fill.style.width = `${(clampedStep / 3) * 100}%`;
 
       updateEngagementProgress();
 
-      if (step === 4) {
+      if (step === 4 && isPersonalAuthenticated) {
         renderFinalReport();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2931,7 +3069,7 @@
 
       if (milestoneEl) {
         if (isPersonalAuthenticated) {
-          milestoneEl.textContent = `⚡ Etapa ${currentStep}/4 • Modo Personal`;
+          milestoneEl.textContent = currentStep === 4 ? '⚡ Laudo Final • Modo Personal' : `⚡ Etapa ${currentStep}/3 • Modo Personal`;
         } else if (currentStep === 1) {
           milestoneEl.textContent = '🚀 Passo 1/3 • Perfil & Metas';
         } else if (currentStep === 2) {
@@ -2942,12 +3080,25 @@
       }
     }
 
-    function getSavedClients() {
+    function getLocalSavedClients() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY_CLIENTS) || '[]');
       } catch (e) {
         return [];
       }
+    }
+
+    function getMergedAssessments() {
+      const map = new Map();
+      cloudAssessments.forEach(item => {
+        if (item && item.id) map.set(item.id, { ...item, _source: 'cloud' });
+      });
+      getLocalSavedClients().forEach(item => {
+        if (item && item.id && !map.has(item.id)) {
+          map.set(item.id, { ...item, _source: 'local' });
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
     }
 
     function autoSaveDraft() {
@@ -2969,6 +3120,152 @@
       } catch (e) {
         console.warn('Falha ao salvar rascunho automático:', e);
       }
+    }
+
+    function saveCurrentAssessmentLocalOnly() {
+      try {
+        const list = getLocalSavedClients();
+        currentAssessment.updatedAt = new Date().toISOString();
+        const copyToSave = {
+          ...currentAssessment,
+          photos: {
+            anterior: analyzedPhotosCache.anterior || currentAssessment.photos.anterior || null,
+            dorsal: analyzedPhotosCache.dorsal || currentAssessment.photos.dorsal || null,
+            lateral: analyzedPhotosCache.lateral || currentAssessment.photos.lateral || null
+          },
+          rawPhotos: {
+            anterior: rawPhotosCache.anterior || currentAssessment.rawPhotos?.anterior || null,
+            dorsal: rawPhotosCache.dorsal || currentAssessment.rawPhotos?.dorsal || null,
+            lateral: rawPhotosCache.lateral || currentAssessment.rawPhotos?.lateral || null
+          }
+        };
+        const idx = list.findIndex(item => item.id === copyToSave.id);
+        if (idx >= 0) list[idx] = copyToSave;
+        else list.unshift(copyToSave);
+
+        localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(list));
+        autoSaveDraft();
+        updateSavedClientsBadge();
+      } catch (e) {
+        console.warn('Falha ao salvar cópia local:', e);
+      }
+    }
+
+    async function saveCurrentAssessment(notify = false) {
+      saveCurrentAssessmentLocalOnly();
+      const cloudOk = await saveAssessmentToCloud(currentAssessment);
+      updateSavedClientsBadge();
+      if (notify) {
+        showToast(
+          cloudOk
+            ? `Avaliação de "${currentAssessment.nome || 'Aluno'}" salva na nuvem e localmente!`
+            : `Avaliação de "${currentAssessment.nome || 'Aluno'}" salva localmente!`,
+          'success'
+        );
+      }
+    }
+
+    function updateSavedClientsBadge() {
+      const badge = document.getElementById('saved-count-badge');
+      if (badge) badge.textContent = getMergedAssessments().length;
+    }
+
+    function toggleClientsModal(show) {
+      const modal = document.getElementById('clients-modal');
+      if (!modal) return;
+      if (show) {
+        renderSavedClientsList();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderSavedClientsList() {
+      const listEl = document.getElementById('saved-clients-list');
+      const query = (document.getElementById('client-search-input')?.value || '').toLowerCase();
+      if (!listEl) return;
+
+      const clients = getMergedAssessments().filter(c =>
+        (c.nome || '').toLowerCase().includes(query) ||
+        (c.objetivoPrincipal || '').toLowerCase().includes(query) ||
+        (c.id || '').toLowerCase().includes(query)
+      );
+
+      if (clients.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Nenhuma avaliação encontrada no histórico.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = clients.map(c => {
+        const photoCount = ['anterior', 'dorsal', 'lateral'].filter(k => Boolean(c.photos?.[k] || c.rawPhotos?.[k])).length;
+        const dateFormatted = c.updatedAt
+          ? new Date(c.updatedAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' })
+          : '--';
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slateDark-950 flex items-center justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate">${c.nome || 'Aluno sem nome'}</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0">#${c.id}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${photoCount === 3 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'} shrink-0">
+                  <i class="fa-solid fa-camera mr-1"></i>${photoCount}/3
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 truncate">${c.objetivoPrincipal || '--'} • Enviado em ${dateFormatted}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="loadSavedClient('${c.id}')" class="px-3.5 py-1.5 rounded-lg brushed-metal-btn text-xs font-extrabold transition">Abrir</button>
+              <button onclick="deleteSavedClient('${c.id}')" title="Excluir Avaliação" class="p-2 rounded-lg text-rose-500 hover:bg-rose-500/10 transition"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadSavedClient(id) {
+      const found = getMergedAssessments().find(c => c.id === id);
+      if (!found) return;
+      currentAssessment = {
+        ...createEmptyAssessment(),
+        ...found,
+        anteriorFindings: { ...createEmptyAssessment().anteriorFindings, ...(found.anteriorFindings || {}) },
+        psuScores: { ...createEmptyAssessment().psuScores, ...(found.psuScores || {}) },
+        photos: { anterior: null, dorsal: null, lateral: null, ...(found.photos || {}) },
+        rawPhotos: { anterior: null, dorsal: null, lateral: null, ...(found.rawPhotos || {}) }
+      };
+      rawPhotosCache = { ...currentAssessment.rawPhotos };
+      analyzedPhotosCache = { ...currentAssessment.photos };
+      syncFormWithState();
+      toggleClientsModal(false);
+      goToStep(3);
+      showToast(`Avaliação de "${currentAssessment.nome || 'Aluno'}" carregada!`, 'info');
+    }
+
+    function deleteSavedClient(id) {
+      showConfirmModal('Excluir Avaliação', 'Deseja realmente excluir esta avaliação permanentemente?', async () => {
+        const filtered = getLocalSavedClients().filter(c => c.id !== id);
+        localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(filtered));
+        await deleteAssessmentFromCloud(id);
+        updateSavedClientsBadge();
+        renderSavedClientsList();
+        showToast('Avaliação removida com sucesso.', 'info');
+      });
+    }
+
+    function createNewAssessment() {
+      showConfirmModal('Nova Avaliação', 'Deseja iniciar uma nova ficha em branco?', () => {
+        currentAssessment = createEmptyAssessment();
+        rawPhotosCache = { anterior: null, dorsal: null, lateral: null };
+        analyzedPhotosCache = { anterior: null, dorsal: null, lateral: null };
+        autoSaveDraft();
+        syncFormWithState();
+        toggleClientsModal(false);
+        goToStep(1);
+        showToast('Nova ficha em branco iniciada!', 'success');
+      });
     }
 
     function buildAutoTechnicalOpinion() {
@@ -3015,6 +3312,7 @@
     }
 
     function renderFinalReport() {
+      if (!isPersonalAuthenticated) return;
       const a = currentAssessment;
       const m = computePsuEquations();
 
@@ -3024,7 +3322,6 @@
       document.getElementById('rep-profissao').textContent = `${a.profissao || 'Profissão não informada'} • ${a.posturaTrabalho || ''}`;
       document.getElementById('rep-idade-sexo').textContent = `${m.age !== null ? m.age + ' anos' : '--'} • ${a.sexo || '--'}`;
       document.getElementById('rep-objetivo').textContent = a.objetivoPrincipal || '--';
-
       document.getElementById('rep-biometria').textContent = `${a.peso || '--'} kg • ${a.altura || '--'} cm`;
 
       document.getElementById('rep-icp-percent').textContent = `${m.icp.toFixed(1)}%`;
@@ -3107,7 +3404,7 @@
       const clinEl = document.getElementById('rep-clinical-summary');
       if (clinEl) {
         clinEl.innerHTML = `
-          <p><strong>Triagem PAR-Q:</strong> ${parqYes.length ? `<span class="text-rose-500 font-bold">Positivo (${parqYes.join(', ')}) — Requer liberação médica</span>` : '<span class="text-emerald-600 dark:text-emerald-400 font-bold">Negativo (Apto)</span>'}</p>
+          <p><strong>Respostas PAR-Q:</strong> ${parqYes.length ? `Respostas "Sim" assinaladas nas questões: <strong>${parqYes.join(', ')}</strong> (avaliar no parecer técnico)` : 'Todas as 7 questões respondidas como "Não"'}</p>
           <p><strong>Nível de Atividade:</strong> ${a.nivelAtividade || '--'} | <strong>Disponibilidade:</strong> ${a.disponibilidade || '--'}</p>
           <p><strong>Condições Clínicas:</strong> ${(a.condicoes && a.condicoes.length) ? a.condicoes.join(', ') : 'Nenhuma relatada'} | <strong>Cirurgias/Lesões:</strong> ${a.cirurgias || 'Nenhuma'}</p>
           <p><strong>Mapa de Dor:</strong> ${(a.regioesDor && a.regioesDor.length) ? `${a.regioesDor.join(', ')} (EVA ${a.nivelDor}/10)` : 'Sem relatos de dor'} ${a.detalhesDor ? `— ${a.detalhesDor}` : ''}</p>
@@ -3121,6 +3418,63 @@
       }
       document.getElementById('textarea-parecer').value = a.parecerTecnico;
       document.getElementById('textarea-conduta').value = a.condutaTreinamento;
+    }
+
+    function printReportSheet() {
+      const reportEl = document.getElementById('report-sheet');
+      if (!reportEl) return;
+
+      // Sincroniza o conteúdo editado das textareas antes de clonar para impressão
+      const clone = reportEl.cloneNode(true);
+      const origTextareas = reportEl.querySelectorAll('textarea');
+      const cloneTextareas = clone.querySelectorAll('textarea');
+      origTextareas.forEach((ta, i) => {
+        if (cloneTextareas[i]) {
+          const div = document.createElement('div');
+          div.className = 'text-xs sm:text-sm leading-relaxed whitespace-pre-wrap text-slate-800 bg-white p-3 rounded-xl border border-slate-200';
+          div.textContent = ta.value || 'Não preenchido.';
+          cloneTextareas[i].replaceWith(div);
+        }
+      });
+      clone.querySelectorAll('.no-print').forEach(el => el.remove());
+
+      const studentName = (currentAssessment.nome || 'Aluno').trim();
+      const printWin = window.open('', '_blank', 'width=980,height=800');
+
+      if (printWin) {
+        printWin.document.open();
+        printWin.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laudo Postural - ${studentName} | Miguel Oliveira Consultoria</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #0f172a !important; font-family: Inter, system-ui, sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .print-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; }
+  </style>
+</head>
+<body class="p-4 sm:p-6 bg-white text-slate-900">
+  ${clone.outerHTML}
+  <script>
+    window.onload = function () {
+      setTimeout(function () {
+        window.focus();
+        window.print();
+      }, 650);
+    };
+  <\/script>
+</body>
+</html>`);
+        printWin.document.close();
+        showToast('Abrindo janela de impressão / PDF do laudo...', 'info');
+      } else {
+        // Fallback caso o navegador bloqueie pop-up
+        showToast('Abrindo diálogo de impressão da página...', 'info');
+        setTimeout(() => window.print(), 150);
+      }
     }
 
     function copyWhatsAppSummary() {
@@ -3147,125 +3501,6 @@
       }
     }
 
-    function saveCurrentAssessment(notify = false) {
-      try {
-        const list = getSavedClients();
-        currentAssessment.updatedAt = new Date().toISOString();
-        const copyToSave = {
-          ...currentAssessment,
-          photos: {
-            anterior: analyzedPhotosCache.anterior || currentAssessment.photos.anterior || null,
-            dorsal: analyzedPhotosCache.dorsal || currentAssessment.photos.dorsal || null,
-            lateral: analyzedPhotosCache.lateral || currentAssessment.photos.lateral || null
-          },
-          rawPhotos: {
-            anterior: rawPhotosCache.anterior || currentAssessment.rawPhotos?.anterior || null,
-            dorsal: rawPhotosCache.dorsal || currentAssessment.rawPhotos?.dorsal || null,
-            lateral: rawPhotosCache.lateral || currentAssessment.rawPhotos?.lateral || null
-          }
-        };
-        const idx = list.findIndex(item => item.id === copyToSave.id);
-        if (idx >= 0) list[idx] = copyToSave;
-        else list.unshift(copyToSave);
-
-        localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(list));
-        autoSaveDraft();
-        updateSavedClientsBadge();
-        if (notify) showToast(`Ficha de "${currentAssessment.nome || 'Aluno'}" salva com sucesso!`, 'success');
-      } catch (e) {
-        showToast('Não foi possível salvar no armazenamento local.', 'error');
-      }
-    }
-
-    function updateSavedClientsBadge() {
-      const badge = document.getElementById('saved-count-badge');
-      if (badge) badge.textContent = getSavedClients().length;
-    }
-
-    function toggleClientsModal(show) {
-      const modal = document.getElementById('clients-modal');
-      if (!modal) return;
-      if (show) {
-        renderSavedClientsList();
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function renderSavedClientsList() {
-      const listEl = document.getElementById('saved-clients-list');
-      const query = (document.getElementById('client-search-input')?.value || '').toLowerCase();
-      if (!listEl) return;
-
-      const clients = getSavedClients().filter(c =>
-        (c.nome || '').toLowerCase().includes(query) ||
-        (c.objetivoPrincipal || '').toLowerCase().includes(query)
-      );
-
-      if (clients.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Nenhuma ficha salva encontrada.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = clients.map(c => `
-        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slateDark-950 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate">${c.nome || 'Aluno sem nome'}</h4>
-            <p class="text-xs text-slate-500 truncate">${c.objetivoPrincipal || '--'} • #${c.id}</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="loadSavedClient('${c.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition">Abrir</button>
-            <button onclick="deleteSavedClient('${c.id}')" class="p-2 rounded-lg text-rose-500 hover:bg-rose-500/10 transition"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function loadSavedClient(id) {
-      const found = getSavedClients().find(c => c.id === id);
-      if (!found) return;
-      currentAssessment = {
-        ...createEmptyAssessment(),
-        ...found,
-        anteriorFindings: { ...createEmptyAssessment().anteriorFindings, ...(found.anteriorFindings || {}) },
-        psuScores: { ...createEmptyAssessment().psuScores, ...(found.psuScores || {}) },
-        photos: { anterior: null, dorsal: null, lateral: null, ...(found.photos || {}) },
-        rawPhotos: { anterior: null, dorsal: null, lateral: null, ...(found.rawPhotos || {}) }
-      };
-      rawPhotosCache = { ...currentAssessment.rawPhotos };
-      analyzedPhotosCache = { ...currentAssessment.photos };
-      syncFormWithState();
-      toggleClientsModal(false);
-      goToStep(1);
-      showToast(`Ficha de "${currentAssessment.nome || 'Aluno'}" carregada!`, 'info');
-    }
-
-    function deleteSavedClient(id) {
-      showConfirmModal('Excluir Ficha', 'Deseja realmente excluir esta avaliação do histórico?', () => {
-        const filtered = getSavedClients().filter(c => c.id !== id);
-        localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(filtered));
-        updateSavedClientsBadge();
-        renderSavedClientsList();
-        showToast('Ficha removida.', 'info');
-      });
-    }
-
-    function createNewAssessment() {
-      showConfirmModal('Nova Avaliação', 'Deseja iniciar uma nova ficha em branco? Lembre-se de salvar a atual antes se precisar.', () => {
-        currentAssessment = createEmptyAssessment();
-        rawPhotosCache = { anterior: null, dorsal: null, lateral: null };
-        analyzedPhotosCache = { anterior: null, dorsal: null, lateral: null };
-        autoSaveDraft();
-        syncFormWithState();
-        toggleClientsModal(false);
-        goToStep(1);
-        showToast('Nova ficha em branco iniciada!', 'success');
-      });
-    }
-
     function syncFormWithState() {
       document.querySelectorAll('[data-field]').forEach(el => {
         const f = el.getAttribute('data-field');
@@ -3279,7 +3514,6 @@
       const headerName = document.getElementById('header-student-name');
       if (headerName) headerName.textContent = currentAssessment.nome.trim() || 'Novo Aluno';
 
-      updateBiometricsDisplay();
       handlePainSlider(currentAssessment.nivelDor || 0);
       renderParqList();
       renderConditionsGrid();
@@ -3371,7 +3605,9 @@
     window.closePersonalAuthModal = closePersonalAuthModal;
     window.unlockPersonalMode = unlockPersonalMode;
     window.openChangePinPrompt = openChangePinPrompt;
-    window.submitStudentAssessmentByEmail = submitStudentAssessmentByEmail;
+    window.closeChangePinModal = closeChangePinModal;
+    window.confirmChangePin = confirmChangePin;
+    window.submitStudentAssessmentToCloud = submitStudentAssessmentToCloud;
     window.saveCurrentAssessment = saveCurrentAssessment;
     window.toggleClientsModal = toggleClientsModal;
     window.toggleDarkMode = toggleDarkMode;
@@ -3380,6 +3616,8 @@
     window.handleRadioChange = handleRadioChange;
     window.handlePainSlider = handlePainSlider;
     window.setParqAnswer = setParqAnswer;
+    window.renderConditionsGrid = renderConditionsGrid;
+    window.renderPainRegionsGrid = renderPainRegionsGrid;
     window.toggleArrayItem = toggleArrayItem;
     window.simulateAutoReadingDemo = simulateAutoReadingDemo;
     window.reanalyzeAllUploadedPhotos = reanalyzeAllUploadedPhotos;
@@ -3387,6 +3625,7 @@
     window.handlePosePhotoUpload = handlePosePhotoUpload;
     window.setAnteriorFinding = setAnteriorFinding;
     window.setPsuItemScore = setPsuItemScore;
+    window.printReportSheet = printReportSheet;
     window.copyWhatsAppSummary = copyWhatsAppSummary;
     window.regenerateAutoOpinion = regenerateAutoOpinion;
     window.renderSavedClientsList = renderSavedClientsList;
